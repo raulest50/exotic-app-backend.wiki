@@ -50,5 +50,40 @@ En todo este proceso, un ERP robusto aporta integración y trazabilidad total. C
 . Por ejemplo, desde la orden de compra se puede visualizar qué mercancía se recibió y qué facturas están registradas, facilitando auditoría. Además, la información fluye entre módulos: la recepción de mercancía actualiza automáticamente el inventario y genera asientos contables de valorización, mientras que la verificación de factura impacta las cuentas por pagar y la contabilidad. Un ERP también aplica controles: no se podrá pagar una factura sin OC o sin recepción (según configuración), garantizando cumplimiento de procedimientos. Todo esto es especialmente valioso para una pyme en expansión, pues asegura “tener control de las existencias – cuándo llegan, dónde se colocan… – y contar con documentos justificativos para procesar las facturas a pagar”​ , reduciendo errores y costos. ( [fuente](COMPUTERWEEKLY.COM) ) ( [fuente](ORACLE.COM) )
 
 
+---
+
+
+En los ERP de alta reputación como **SAP**, **Oracle ERP Cloud**, **Microsoft Dynamics 365**, y otros similares, la forma de pago como *crédito, contado o mixta* se maneja comúnmente de la siguiente forma a nivel de modelado de datos (entidades/tablas):
+
+---
+
+### 📌 **Ubicación del atributo “forma de pago” (condición de pago)**
+
+#### 1. **Tabla o entidad del proveedor**
+- Aquí se define la **condición de pago por defecto** que se aplicará a las órdenes de compra generadas para ese proveedor.
+- En SAP, por ejemplo, se usa la tabla **LFM1** (datos de compras del proveedor) y el campo es `ZTERM` (Condición de pago).
+- En Oracle, este dato suele estar en una tabla relacionada con *AP Suppliers* o *Supplier Sites*.
+
+> ⚠️ Esta condición puede ser sobreescrita al momento de crear una orden de compra específica.
+
+#### 2. **Tabla o entidad de la orden de compra**
+- La orden de compra concreta guarda su **propia condición de pago**, ya que puede ser diferente a la del proveedor por defecto.
+- En SAP, está en la tabla **EKKO** (cabecera de orden de compra), también en el campo `ZTERM`.
+- En Oracle E-Business Suite, se encuentra en la tabla `PO_HEADERS_ALL` bajo el campo `PAYMENT_TERMS_ID`.
+
+#### 3. **Catálogo maestro de condiciones de pago**
+- Es común que exista una tabla de referencia que contiene todas las posibles condiciones de pago, con su descripción y parámetros asociados (días de crédito, anticipos, etc.)
+- Ejemplos:
+  - SAP: Tabla **T052**
+  - Oracle: Tabla `AP_TERMS_TL` y `AP_TERMS`
+
+---
+
+### 🧠 Buenas prácticas en estos ERPs
+- Se **define por defecto en el proveedor**, pero se guarda explícitamente en cada orden para permitir modificaciones.
+- Esto **garantiza trazabilidad** y permite analizar cambios en condiciones de pago a lo largo del tiempo.
+- En sistemas modernos también puede vincularse a acuerdos marco o contratos globales.
+
+---
 
 
