@@ -86,4 +86,100 @@ En los ERP de alta reputación como **SAP**, **Oracle ERP Cloud**, **Microsoft D
 
 ---
 
+para incluir **condiciones de pago mixtas**, como por ejemplo:  
+> “50% anticipado y 50% a 30 días”.
+
+Esto es común en ERPs robustos como SAP u Oracle, donde la condición de pago puede estar compuesta por **múltiples líneas**, cada una con un **porcentaje**, **tipo de vencimiento**, y **número de días**.
+
+---
+
+## 🧩 Modelo en Java + JPA con condiciones mixtas
+
+### 1. 📄 Entidad `CondicionPago` (cabecera)
+
+```java
+@Entity
+@Table(name = "condicion_pago")
+public class CondicionPago {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String codigo;       // ej: MIX50-30D
+    private String descripcion;  // ej: 50% anticipado, 50% a 30 días
+
+    @OneToMany(mappedBy = "condicionPago", cascade = CascadeType.ALL)
+    private List<DetallePago> detalles;
+}
+```
+
+---
+
+### 2. 📄 Entidad `DetallePago` (detalle de porcentaje y días)
+
+```java
+@Entity
+@Table(name = "detalle_pago")
+public class DetallePago {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Integer porcentaje; // ej: 50
+    private Integer dias;       // ej: 0 para anticipado, 30 para a 30 días
+
+    @ManyToOne
+    @JoinColumn(name = "condicion_pago_id")
+    private CondicionPago condicionPago;
+}
+```
+
+---
+
+### 3. 📄 Proveedor y OrdenCompra quedan igual:
+
+Ambas se siguen asociando a una `CondicionPago`.
+
+---
+
+## 🧱 Modelo SQL Normalizado
+
+```sql
+CREATE TABLE condicion_pago (
+    id BIGINT PRIMARY KEY,
+    codigo VARCHAR(10) UNIQUE,
+    descripcion VARCHAR(255)
+);
+
+CREATE TABLE detalle_pago (
+    id BIGINT PRIMARY KEY,
+    porcentaje INT NOT NULL CHECK (porcentaje BETWEEN 1 AND 100),
+    dias INT NOT NULL,
+    condicion_pago_id BIGINT,
+    FOREIGN KEY (condicion_pago_id) REFERENCES condicion_pago(id)
+);
+
+CREATE TABLE proveedor (
+    id BIGINT PRIMARY KEY,
+    nombre VARCHAR(255),
+    condicion_pago_id BIGINT,
+    FOREIGN KEY (condicion_pago_id) REFERENCES condicion_pago(id)
+);
+
+CREATE TABLE orden_compra (
+    id BIGINT PRIMARY KEY,
+    proveedor_id BIGINT,
+    condicion_pago_id BIGINT,
+    FOREIGN KEY (proveedor_id) REFERENCES proveedor(id),
+    FOREIGN KEY (condicion_pago_id) REFERENCES condicion_pago(id)
+);
+```
+
+---
+
+### ✅ Ventajas de este enfoque
+- Permite modelar **términos de pago complejos**.
+- Escalable a cualquier número de tramos (anticipos, cuotas a plazos, etc.).
+- Puede usarse también para **ventas**, no solo compras.
+
 
