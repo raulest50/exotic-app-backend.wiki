@@ -117,14 +117,93 @@ Además:
 
 ---
 
-## Cuentas esenciales para la parte contable
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h3>Plan de cuentas mínimo para compras y producción</h3>
 
-| Código | Nombre                                       | Tipo de Cuenta | Saldo Normal | Uso clave                                             |
-|-------:|---------------------------------------------|---------------|-------------|-------------------------------------------------------|
-| 1000   | Caja                                         | Activo        | Débito      | Registro de pagos en efectivo (si lo usas)           |
-| 1010   | Banco                                        | Activo        | Débito      | Cuenta bancaria para pagos                           |
-| 1200   | Inventario Materias Primas                  | Activo        | Débito      | Stock de MP antes de producción                       |
-| 1210   | Inventario WIP (Trabajo en Proceso)         | Activo        | Débito      | Costos de MP ya emitida a producción                  |
-| 1220   | Inventario Productos Terminados (FG)        | Activo        | Débito      | Stock de producto terminado                           |
-| 2000   | Cuentas por Pagar – Proveedores             | Pasivo        | Crédito     | Obligaciones con proveedores al recibir factura       |
-| 5200   | Gasto por Scrap (Desperdicio)               | Gasto         | Débito      | Pérdidas por material o producto defectuoso           |
+Código | Nombre | Tipo de Cuenta | Saldo Normal | Uso clave
+-- | -- | -- | -- | --
+1000 | Caja | Activo | Débito | Registro de pagos en efectivo (si lo usas)
+1010 | Banco | Activo | Débito | Cuenta bancaria para pagos
+1200 | Inventario Materias Primas | Activo | Débito | Stock de MP antes de producción
+1210 | Inventario WIP (Trabajo en Proceso) | Activo | Débito | Costos de MP ya emitida a producción
+1220 | Inventario Productos Terminados (FG) | Activo | Débito | Stock de producto terminado
+2000 | Cuentas por Pagar – Proveedores | Pasivo | Crédito | Obligaciones con proveedores al recibir factura
+5200 | Gasto por Scrap (Desperdicio) | Gasto | Débito | Pérdidas por material o producto defectuoso
+
+
+<hr>
+<h3>Operaciones contables</h3>
+<ol>
+<li>
+<p><strong>Recepción de compras</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">1200 Inventario Materias Primas</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">2000 Cuentas por Pagar – Proveedores</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Pago a proveedor</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">2000 Cuentas por Pagar – Proveedores</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">1000 Caja</code> o <code inline="">1010 Banco</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Consumo en producción</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">1210 Inventario WIP (Trabajo en Proceso)</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">1200 Inventario Materias Primas</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Scrap de materias primas</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">5200 Gasto por Scrap (Desperdicio)</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">1200 Inventario Materias Primas</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Recepción de producto terminado</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">1220 Inventario Productos Terminados (FG)</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">1210 Inventario WIP (Trabajo en Proceso)</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Scrap de producto terminado</strong></p>
+<ul>
+<li>
+<p><strong>Débito</strong>: <code inline="">5200 Gasto por Scrap (Desperdicio)</code></p>
+</li>
+<li>
+<p><strong>Crédito</strong>: <code inline="">1220 Inventario Productos Terminados (FG)</code></p>
+</li>
+</ul>
+</li>
+</ol>
+<p>Con este esquema en Markdown tendrás claras las cuentas iniciales y las asientos que debes generar en cada paso del ciclo de compras y producción.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
